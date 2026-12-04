@@ -218,7 +218,7 @@ carousel.addEventListener('lostpointercapture',event=>{
 });
 window.addEventListener('resize',render);render();
 // The split hero uses normal text flow rather than glyph-position corrections.
-document.addEventListener('click',event=>{if(matchMedia('(max-width: 1100px)').matches&&event.target.closest('[data-download]'))event.preventDefault();},true);
+document.addEventListener('click',event=>{if(document.documentElement.classList.contains('is-mobile-device')&&event.target.closest('[data-download]'))event.preventDefault();},true);
 
 // Tutorial players only load when opened, and pause outside the section.
 const tutorialSection=document.querySelector('.tutorial');
