@@ -136,7 +136,7 @@ function paintDrag(){
   dragFrame=requestAnimationFrame(()=>{dragFrame=0;render();});
 }
 function startGalleryGesture(event){
-  if(event.button!==0||event.isPrimary===false||event.target.closest('button,a,iframe'))return;
+  if(event.button!==0||event.isPrimary===false||event.target.closest('button,iframe'))return;
   gesture={id:event.pointerId,x:event.clientX,y:event.clientY,lastX:event.clientX,time:event.timeStamp,velocity:0};
   pressedCard=event.target.closest('.showcase-card');
   dragDistance=0;
@@ -376,3 +376,11 @@ if(heroCover){
  document.addEventListener('visibilitychange',syncHeroCover);
  heroMotion.addEventListener('change',syncHeroCover);
 }
+
+// Links remain clickable; a swipe must never open the artist profile.
+carousel.addEventListener('click',event=>{
+ const card=event.target.closest('.showcase-card');if(!card)return;
+ if(dragDistance>6){event.preventDefault();event.stopImmediatePropagation();return;}
+ if(event.target.closest('a,button'))return;
+ if(card.dataset.artistUrl)window.open(card.dataset.artistUrl,'_blank','noopener,noreferrer');
+},true);
