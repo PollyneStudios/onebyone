@@ -353,3 +353,7 @@ html.is-mobile-device .download-cards{display:none!important}
 
 /* Fade beneath the team names and roles. */
 .team-grid article>div{background:linear-gradient(to bottom,transparent 0%,rgba(11,11,11,.88) 45%,var(--bg) 100%)}
+
+/* Fade the portraits into the background above the team labels. */
+.team-grid img{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 77%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 77%)}
+.team-grid article>div{background:transparent}
