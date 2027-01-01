@@ -130,7 +130,7 @@ carousel.addEventListener('keydown',event=>{
   event.preventDefault();target=Math.round(target/stride())*stride();move((event.key==='ArrowRight'?1:-1)*stride());
 });
 // Wait for a horizontal intent before taking the gesture from page scrolling.
-let gesture=null,dragFrame=0;
+let gesture=null,dragFrame=0,cardWasActive=false;
 function paintDrag(){
   if(dragFrame)return;
   dragFrame=requestAnimationFrame(()=>{dragFrame=0;render();});
@@ -139,6 +139,7 @@ function startGalleryGesture(event){
   if(event.button!==0||event.isPrimary===false||event.target.closest('button,iframe'))return;
   gesture={id:event.pointerId,x:event.clientX,y:event.clientY,lastX:event.clientX,time:event.timeStamp,velocity:0};
   pressedCard=event.target.closest('.showcase-card');
+  cardWasActive=!!pressedCard?.classList.contains('is-active');
   dragDistance=0;
 }
 function moveGalleryGesture(event){
@@ -381,6 +382,7 @@ if(heroCover){
 carousel.addEventListener('click',event=>{
  const card=event.target.closest('.showcase-card');if(!card)return;
  if(dragDistance>6){event.preventDefault();event.stopImmediatePropagation();return;}
+ if(!cardWasActive && event.detail!==0){event.preventDefault();event.stopImmediatePropagation();target=(cards.indexOf(card)-originals.length)*stride();snapToCard();return;}
  if(event.target.closest('a,button'))return;
  if(card.dataset.artistUrl)window.open(card.dataset.artistUrl,'_blank','noopener,noreferrer');
 },true);
