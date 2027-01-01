@@ -357,3 +357,6 @@ html.is-mobile-device .download-cards{display:none!important}
 /* Fade the portraits into the background above the team labels. */
 .team-grid img{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 77%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 77%)}
 .team-grid article>div{background:transparent}
+
+/* Fade portraits behind labels, preserving the text above the fade. */
+.team-grid img{-webkit-mask-image:none;mask-image:none}.team-grid article>div{background:linear-gradient(to bottom,transparent 0%,rgba(11,11,11,.75) 36%,var(--bg) 62%)}
