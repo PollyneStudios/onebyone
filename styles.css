@@ -362,4 +362,4 @@ html.is-mobile-device .download-cards{display:none!important}
 .team-grid img{-webkit-mask-image:none;mask-image:none}.team-grid article>div{background:linear-gradient(to bottom,transparent 0%,rgba(11,11,11,.75) 36%,var(--bg) 62%)}
 
 /* A shared fade line gives every portrait the same lower edge. */
-.team-grid article::after{content:"";position:absolute;z-index:1;left:0;right:0;top:58%;height:25%;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}.team-grid article>div{z-index:2;background:transparent}
+.team-grid article::after{content:"";position:absolute;z-index:1;left:0;right:0;top:58%;bottom:0;background:linear-gradient(to bottom,transparent 0%,var(--bg) 60%,var(--bg) 100%);pointer-events:none}.team-grid article>div{z-index:2;background:transparent}
